@@ -1,0 +1,30 @@
+community-app/
+├── src/
+│   ├── config/
+│   │   └── database.js
+│   ├── models/
+│   │   ├── index.js
+│   │   ├── user.js
+│   │   ├── community.js
+│   │   ├── membership.js
+│   │   └── post.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── communityController.js
+│   │   └── postController.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── communityRoutes.js
+│   │   └── postRoutes.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── errorHandler.js
+│   ├── views/
+│   │   ├── layouts/
+│   │   ├── partials/          ← this is where HTMX earns its keep
+│   │   ├── communities/
+│   │   └── posts/
+│   └── app.js
+├── migrations/
+├── seeders/
+└── server.js
