@@ -53,7 +53,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// app.get('/', (req, res) => res.redirect('/communities'));
+app.get('/', (req, res) => res.redirect('/communities'));
 app.use('/auth', authRoutes);
 app.use('/communities', communityRoutes);
 

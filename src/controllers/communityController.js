@@ -53,11 +53,14 @@ async function show(req, res, next) {
       ? await Membership.findOne({ where: { userId: req.session.user.id, communityId: req.community.id } })
       : null;
 
+    const canManage = !!myMembership && ['owner', 'admin'].includes(myMembership.role);
+
     res.render('communities/show', {
       title: req.community.name,
       community: req.community,
       posts,
-      myMembership
+      myMembership,
+      canManage
     });
   } catch (err) {
     next(err);

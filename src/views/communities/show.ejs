@@ -1,13 +1,23 @@
 <h1><%= community.name %></h1>
+<p class="community-owner">Owner: <%= community.owner.username %></p>
 <p><%= community.description %></p>
-<p>Owner: <%= community.owner.username %></p>
 
-<p><a href="/communities/<%= community.slug %>/events">View Events</a></p>
-<p><a href="/communities/<%= community.slug %>/announcements">View Announcements</a></p>
+<div class="community-subnav">
+  <a href="/communities/<%= community.slug %>" class="subnav-link active">Posts</a>
+  <a href="/communities/<%= community.slug %>/events" class="subnav-link">Events</a>
+  <a href="/communities/<%= community.slug %>/announcements" class="subnav-link">Announcements</a>
+  <% if (canManage) { %>
+    <a href="/communities/<%= community.slug %>/edit" class="subnav-link">Manage</a>
+  <% } %>
+</div>
 
-<% if (!myMembership && currentUser) { %>
-  <form action="/communities/<%= community.slug %>/join" method="POST">
-    <button type="submit">Join</button>
+<% if (myMembership) { %>
+  <form action="/communities/<%= community.slug %>/leave" method="POST" class="inline-form">
+    <button type="submit" class="btn btn-ghost">Leave</button>
+  </form>
+<% } else if (currentUser) { %>
+  <form action="/communities/<%= community.slug %>/join" method="POST" class="inline-form">
+    <button type="submit" class="btn btn-primary">Join</button>
   </form>
 <% } %>
 

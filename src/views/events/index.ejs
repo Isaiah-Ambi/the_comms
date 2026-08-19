@@ -1,5 +1,10 @@
-<h1>Events in <%= community.name %></h1>
-<p><a href="/communities/<%= community.slug %>">&larr; Back to <%= community.name %></a></p>
+<h1><%= community.name %></h1>
+<div class="community-subnav">
+  <a href="/communities/<%= community.slug %>" class="subnav-link">Posts</a>
+  <a href="/communities/<%= community.slug %>/events" class="subnav-link active">Events</a>
+  <a href="/communities/<%= community.slug %>/announcements" class="subnav-link">Announcements</a>
+</div>
+<h2>Events</h2>
 <p><a href="/communities/<%= community.slug %>/events/new" class="btn btn-primary">New Event</a></p>
 
 <% if (!eventsWithRsvp.length) { %>

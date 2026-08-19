@@ -1,6 +1,11 @@
-<h1>Announcements — <%= community.name %></h1>
-<p><a href="/communities/<%= community.slug %>">&larr; Back to <%= community.name %></a></p>
-<% if (currentUser) { %>
+<h1><%= community.name %></h1>
+<div class="community-subnav">
+  <a href="/communities/<%= community.slug %>" class="subnav-link">Posts</a>
+  <a href="/communities/<%= community.slug %>/events" class="subnav-link">Events</a>
+  <a href="/communities/<%= community.slug %>/announcements" class="subnav-link active">Announcements</a>
+</div>
+<h2>Announcements</h2>
+<% if (canManage) { %>
   <p><a href="/communities/<%= community.slug %>/announcements/new" class="btn btn-primary">New Announcement</a></p>
 <% } %>
 
@@ -9,11 +14,11 @@
 <% } %>
 
 <% announcements.forEach(function(a) { %>
-  <div class="post-card">
+  <div class="post-card announcement-card">
     <strong><%= a.title %></strong>
     <div class="post-meta">by <%= a.author.username %> &middot; <%= new Date(a.createdAt).toLocaleString() %></div>
     <p><%= a.body %></p>
-    <% if (currentUser) { %>
+    <% if (canManage) { %>
       <form action="/communities/<%= community.slug %>/announcements/<%= a.id %>?_method=DELETE" method="POST"
             onsubmit="return confirm('Delete this announcement?');">
         <button type="submit" class="btn btn-danger">Delete</button>

@@ -84,6 +84,36 @@ h1, h2 { line-height: 1.2; }
 .community-list a { font-weight: 600; text-decoration: none; }
 .community-meta { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 
+
+/* Community sub-navigation */
+.community-owner { color: var(--muted); font-size: 0.9rem; margin-top: -8px; }
+.community-subnav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin: 16px 0 20px;
+}
+.subnav-link {
+  padding: 8px 14px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.subnav-link:hover { color: var(--ink); }
+.subnav-link.active {
+  color: var(--moss-dark);
+  border-bottom-color: var(--moss);
+  font-weight: 600;
+}
+
+/* Announcements stand out slightly from regular posts */
+.announcement-card {
+  border-left: 3px solid var(--moss);
+  background: #f7f9f6;
+}
+
 /* Forms */
 form.stacked { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
 form.stacked input, form.stacked textarea, form.stacked select {

@@ -4,3 +4,4 @@ node_modules
 test-*.js
 layout.txt
 cookies.txt
+cookies*.txt
