@@ -1,7 +1,10 @@
 <h1>Communities</h1>
-<% if (currentUser) { %><a href="/communities/new">New Community</a><% } %>
-<ul>
+<% if (currentUser) { %><p><a href="/communities/new" class="btn btn-primary">New Community</a></p><% } %>
+<ul class="community-list">
   <% communities.forEach(function(c) { %>
-    <li><a href="/communities/<%= c.slug %>"><%= c.name %></a> — by <%= c.owner.username %></li>
+    <li>
+      <a href="/communities/<%= c.slug %>"><%= c.name %></a>
+      <div class="community-meta">by <%= c.owner.username %></div>
+    </li>
   <% }) %>
 </ul>

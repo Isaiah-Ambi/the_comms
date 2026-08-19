@@ -1,0 +1,20 @@
+<span id="rsvp-<%= event.id %>">
+  <% if (!currentUser) { %>
+    <a href="/auth/login" class="btn btn-ghost">Log in to RSVP</a>
+  <% } else if (isGoing) { %>
+    <form hx-post="/communities/<%= community.slug %>/events/<%= event.id %>/cancel-rsvp"
+          hx-target="#rsvp-<%= event.id %>"
+          hx-swap="outerHTML"
+          class="inline-form">
+      <button type="submit" class="btn btn-ghost">Cancel RSVP</button>
+    </form>
+  <% } else { %>
+    <form hx-post="/communities/<%= community.slug %>/events/<%= event.id %>/rsvp"
+          hx-target="#rsvp-<%= event.id %>"
+          hx-swap="outerHTML"
+          class="inline-form">
+      <button type="submit" class="btn btn-primary">RSVP</button>
+    </form>
+  <% } %>
+  <span class="post-meta"><%= attendeeCount %> going</span>
+</span>

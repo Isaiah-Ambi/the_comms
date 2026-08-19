@@ -1,0 +1,10 @@
+<h1>New Event</h1>
+<form action="/communities/<%= community.slug %>/events" method="POST" class="stacked">
+  <input name="title" placeholder="Event title" required />
+  <textarea name="description" placeholder="Description"></textarea>
+  <label>
+    Starts at
+    <input name="startsAt" type="datetime-local" required />
+  </label>
+  <button type="submit" class="btn btn-primary">Create Event</button>
+</form>

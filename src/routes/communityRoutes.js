@@ -3,7 +3,8 @@ const router = express.Router();
 const communityController = require('../controllers/communityController');
 const { requireAuth, requireCommunityAdmin, requireCommunityOwner } = require('../middleware/auth');
 const postRoutes = require('./postRoutes');
-
+const eventRoutes = require('./eventRoutes');
+const announcementRoutes = require('./announcementRoutes');
 
 router.get('/', communityController.index);
 router.get('/new', requireAuth, communityController.showNewForm);
@@ -11,6 +12,9 @@ router.post('/', requireAuth, communityController.create);
 
 router.use('/:slug', communityController.loadCommunity);
 router.use('/:slug/posts', postRoutes);
+
+router.use('/:slug/events', eventRoutes);
+router.use('/:slug/announcements', announcementRoutes);
 
 router.get('/:slug', communityController.show);
 router.post('/:slug/join', requireAuth, communityController.join);

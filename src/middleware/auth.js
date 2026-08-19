@@ -31,4 +31,16 @@ function requireCommunityOwner(req, res, next) {
   next();
 }
 
-module.exports = { requireAuth, requireCommunityAdmin, requireCommunityOwner };
+async function requireMembership(req, res, next) {
+  const { Membership } = require('../models');
+  const membership = await Membership.findOne({
+    where: { userId: req.session.user.id, communityId: req.community.id }
+  });
+  if (!membership) {
+    req.flash('error', 'You must be a member of this community to do that.');
+    return res.redirect(`/communities/${req.community.slug}`);
+  }
+  next();
+}
+
+module.exports = { requireAuth, requireCommunityAdmin, requireCommunityOwner, requireMembership };

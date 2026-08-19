@@ -1,14 +1,18 @@
-<div id="post-<%= post.id %>">
-  <strong><%= post.title %></strong> by <%= post.author.username %><br>
-  <%= post.body %>
+<div id="post-<%= post.id %>" class="post-card">
+  <strong><%= post.title %></strong>
+  <div class="post-meta">by <%= post.author.username %></div>
+  <p><%= post.body %></p>
   <% if (currentUser && post.authorId === currentUser.id) { %>
-    <button
-      hx-delete="/communities/<%= community.slug %>/posts/<%= post.id %>"
-      hx-target="#post-<%= post.id %>"
-      hx-swap="outerHTML"
-      hx-confirm="Delete this post?">
-      Delete
-    </button>
+    <div class="post-actions">
+      <a href="/communities/<%= community.slug %>/posts/<%= post.id %>/edit" class="btn btn-ghost">Edit</a>
+      <button
+        class="btn btn-danger"
+        hx-delete="/communities/<%= community.slug %>/posts/<%= post.id %>"
+        hx-target="#post-<%= post.id %>"
+        hx-swap="outerHTML"
+        hx-confirm="Delete this post?">
+        Delete
+      </button>
+    </div>
   <% } %>
 </div>
-<hr></hr>

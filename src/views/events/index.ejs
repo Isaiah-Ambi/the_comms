@@ -1,0 +1,23 @@
+<h1>Events in <%= community.name %></h1>
+<p><a href="/communities/<%= community.slug %>">&larr; Back to <%= community.name %></a></p>
+<p><a href="/communities/<%= community.slug %>/events/new" class="btn btn-primary">New Event</a></p>
+
+<% if (!eventsWithRsvp.length) { %>
+  <p>No events scheduled yet.</p>
+<% } %>
+
+<% eventsWithRsvp.forEach(function(item) { %>
+  <div class="post-card">
+    <strong><%= item.event.title %></strong>
+    <div class="post-meta">
+      <%= new Date(item.event.startsAt).toLocaleString() %> &middot; organized by <%= item.event.organizer.username %>
+    </div>
+    <p><%= item.event.description %></p>
+    <%- include('../partials/rsvp-button', {
+      community: community,
+      event: item.event,
+      isGoing: item.isGoing,
+      attendeeCount: item.attendeeCount
+    }) %>
+  </div>
+<% }) %>

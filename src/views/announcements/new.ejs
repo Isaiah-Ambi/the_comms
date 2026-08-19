@@ -1,0 +1,6 @@
+<h1>New Announcement</h1>
+<form action="/communities/<%= community.slug %>/announcements" method="POST" class="stacked">
+  <input name="title" placeholder="Title" required />
+  <textarea name="body" placeholder="Announcement text" required></textarea>
+  <button type="submit" class="btn btn-primary">Post Announcement</button>
+</form>

@@ -2,6 +2,9 @@
 <p><%= community.description %></p>
 <p>Owner: <%= community.owner.username %></p>
 
+<p><a href="/communities/<%= community.slug %>/events">View Events</a></p>
+<p><a href="/communities/<%= community.slug %>/announcements">View Announcements</a></p>
+
 <% if (!myMembership && currentUser) { %>
   <form action="/communities/<%= community.slug %>/join" method="POST">
     <button type="submit">Join</button>
@@ -11,7 +14,7 @@
 <h2>Posts</h2>
 
 <% if (myMembership) { %>
-  <form
+  <form class="stacked"
     hx-post="/communities/<%= community.slug %>/posts"
     hx-target="#posts-list"
     hx-swap="afterbegin"
