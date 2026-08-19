@@ -1,12 +1,12 @@
-const express = require('express');
+const app = require('./src/app');
+const { sequelize } = require('./src/models');
 
-const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-  res.send('Hello, community app v2!');
-});
+async function start() {
+  await sequelize.authenticate();
+  console.log('Database connected.');
+  app.listen(PORT, () => console.log(`Listening on http://localhost:${PORT}`));
+}
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+start();

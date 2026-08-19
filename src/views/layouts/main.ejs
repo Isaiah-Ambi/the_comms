@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Community App</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <% if (messages.success.length) { %><p style="color:green;"><%= messages.success[0] %></p><% } %>
+  <% if (messages.error.length) { %><p style="color:red;"><%= messages.error[0] %></p><% } %>
+  <%- body %>
+</body>
+</html>

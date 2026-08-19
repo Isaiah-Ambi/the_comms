@@ -1,0 +1,7 @@
+<h1>Communities</h1>
+<% if (currentUser) { %><a href="/communities/new">New Community</a><% } %>
+<ul>
+  <% communities.forEach(function(c) { %>
+    <li><a href="/communities/<%= c.slug %>"><%= c.name %></a> — by <%= c.owner.username %></li>
+  <% }) %>
+</ul>

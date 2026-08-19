@@ -1,0 +1,26 @@
+const { Membership } = require('../models');
+
+function requireAuth(req, res, next) {
+  if (!req.session.user) {
+    req.flash('error', 'Please log in to continue.');
+    return res.redirect('/auth/login');
+  }
+  next();
+}
+
+async function requireCommunityAdmin(req, res, next) {
+  try {
+    const membership = await Membership.findOne({
+      where: { userId: req.session.user.id, communityId: req.community.id }
+    });
+    if (!membership || !['owner', 'admin'].includes(membership.role)) {
+      req.flash('error', 'You do not have permission to do that.');
+      return res.redirect(`/communities/${req.community.slug}`);
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { requireAuth, requireCommunityAdmin };

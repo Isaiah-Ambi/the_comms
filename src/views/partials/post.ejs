@@ -1,0 +1,14 @@
+<div id="post-<%= post.id %>">
+  <strong><%= post.title %></strong> by <%= post.author.username %><br>
+  <%= post.body %>
+  <% if (currentUser && post.authorId === currentUser.id) { %>
+    <button
+      hx-delete="/communities/<%= community.slug %>/posts/<%= post.id %>"
+      hx-target="#post-<%= post.id %>"
+      hx-swap="outerHTML"
+      hx-confirm="Delete this post?">
+      Delete
+    </button>
+  <% } %>
+</div>
+<hr></hr>

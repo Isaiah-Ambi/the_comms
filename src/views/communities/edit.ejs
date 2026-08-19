@@ -1,0 +1,11 @@
+<h1>Edit Community</h1>
+<form action="/communities/<%= community.slug %>?_method=PUT" method="POST">
+  <input name="name" value="<%= community.name %>" required />
+  <textarea name="description"><%= community.description || '' %></textarea>
+  <button type="submit">Save</button>
+</form>
+
+<form action="/communities/<%= community.slug %>?_method=DELETE" method="POST"
+      onsubmit="return confirm('Delete this community?');">
+  <button type="submit">Delete Community</button>
+</form>

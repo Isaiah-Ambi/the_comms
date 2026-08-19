@@ -1,0 +1,29 @@
+<h1><%= community.name %></h1>
+<p><%= community.description %></p>
+<p>Owner: <%= community.owner.username %></p>
+
+<% if (!myMembership && currentUser) { %>
+  <form action="/communities/<%= community.slug %>/join" method="POST">
+    <button type="submit">Join</button>
+  </form>
+<% } %>
+
+<h2>Posts</h2>
+
+<% if (myMembership) { %>
+  <form
+    hx-post="/communities/<%= community.slug %>/posts"
+    hx-target="#posts-list"
+    hx-swap="afterbegin"
+    hx-on::after-request="if(event.detail.successful) this.reset()">
+    <input name="title" placeholder="Title" required />
+    <textarea name="body" placeholder="What's on your mind?" required></textarea>
+    <button type="submit">Post</button>
+  </form>
+<% } %>
+
+<div id="posts-list">
+  <% posts.forEach(function(post) { %>
+    <%- include('../partials/post', { post: post, community: community }) %>
+  <% }) %>
+</div>
