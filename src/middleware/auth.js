@@ -23,4 +23,12 @@ async function requireCommunityAdmin(req, res, next) {
   }
 }
 
-module.exports = { requireAuth, requireCommunityAdmin };
+function requireCommunityOwner(req, res, next) {
+  if (req.community.ownerId !== req.session.user.id) {
+    req.flash('error', 'Only the community owner can do that.');
+    return res.redirect(`/communities/${req.community.slug}`);
+  }
+  next();
+}
+
+module.exports = { requireAuth, requireCommunityAdmin, requireCommunityOwner };

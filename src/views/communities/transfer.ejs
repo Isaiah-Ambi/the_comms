@@ -1,0 +1,17 @@
+<h1>Transfer Ownership of <%= community.name %></h1>
+
+<% if (!members.length) { %>
+  <p>No other members to transfer to yet.</p>
+<% } else { %>
+  <form action="/communities/<%= community.slug %>/transfer" method="POST"
+        onsubmit="return confirm('Transfer ownership? You will become an admin.');">
+    <select name="newOwnerId" required>
+      <% members.forEach(function(m) { %>
+        <option value="<%= m.id %>"><%= m.username %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Transfer Ownership</button>
+  </form>
+<% } %>
+
+<a href="/communities/<%= community.slug %>/edit">Back</a>

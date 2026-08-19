@@ -78,6 +78,10 @@ async function join(req, res, next) {
 
 async function leave(req, res, next) {
   try {
+    if (req.community.ownerId === req.session.user.id) {
+      req.flash('error', 'Transfer ownership before leaving this community.');
+      return res.redirect(`/communities/${req.community.slug}`);
+    }
     await Membership.destroy({ where: { userId: req.session.user.id, communityId: req.community.id } });
     req.flash('success', 'You left the community.');
     res.redirect(`/communities/${req.community.slug}`);
@@ -111,4 +115,41 @@ async function destroy(req, res, next) {
   }
 }
 
-module.exports = { loadCommunity, index, showNewForm, create, show, join, leave, showEditForm, update, destroy };
+async function showTransferForm(req, res, next) {
+  try {
+    const members = await req.community.getMembers({
+      where: { id: { [require('sequelize').Op.ne]: req.session.user.id } }
+    });
+    res.render('communities/transfer', { title: 'Transfer Ownership', community: req.community, members });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function transferOwnership(req, res, next) {
+  try {
+    const { newOwnerId } = req.body;
+
+    const newOwnerMembership = await Membership.findOne({
+      where: { userId: newOwnerId, communityId: req.community.id }
+    });
+    if (!newOwnerMembership) {
+      req.flash('error', 'That user is not a member of this community.');
+      return res.redirect(`/communities/${req.community.slug}/transfer`);
+    }
+
+    await req.community.update({ ownerId: newOwnerId });
+    await newOwnerMembership.update({ role: 'owner' });
+    await Membership.update(
+      { role: 'admin' },
+      { where: { userId: req.session.user.id, communityId: req.community.id } }
+    );
+
+    req.flash('success', 'Ownership transferred.');
+    res.redirect(`/communities/${req.community.slug}`);
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { loadCommunity, index, showNewForm, create, show, join, leave, showEditForm, update, destroy, showTransferForm, transferOwnership };
