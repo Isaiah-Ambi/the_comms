@@ -1,14 +1,18 @@
 const { Event, User, EventRsvp } = require('../models');
+const { getPagination, buildPageInfo } = require('../utils/paginate'); 
 
 async function index(req, res, next) {
   try {
-    const events = await Event.findAll({
+    const { page, limit, offset } = getPagination(req);
+
+    const { rows: events, count } = await Event.findAndCountAll({
       where: { communityId: req.community.id },
       include: [{ model: User, as: 'organizer' }],
-      order: [['startsAt', 'ASC']]
+      order: [['startsAt', 'ASC']],
+      limit,
+      offset
     });
 
-    // Attach RSVP counts + whether the current user is going, for each event
     const eventsWithRsvp = await Promise.all(
       events.map(async (event) => {
         const attendeeCount = await EventRsvp.count({ where: { eventId: event.id } });
@@ -19,7 +23,12 @@ async function index(req, res, next) {
       })
     );
 
-    res.render('events/index', { title: 'Events', community: req.community, eventsWithRsvp });
+    res.render('events/index', {
+      title: 'Events',
+      community: req.community,
+      eventsWithRsvp,
+      pageInfo: buildPageInfo(page, limit, count)
+    });
   } catch (err) {
     next(err);
   }

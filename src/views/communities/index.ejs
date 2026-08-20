@@ -1,5 +1,17 @@
 <h1>Communities</h1>
+
+<form action="/communities" method="GET" class="search-form">
+  <input type="text" name="q" placeholder="Search communities..." value="<%= q %>" />
+  <button type="submit" class="btn btn-ghost">Search</button>
+  <% if (q) { %><a href="/communities" class="btn btn-ghost">Clear</a><% } %>
+</form>
+
 <% if (currentUser) { %><p><a href="/communities/new" class="btn btn-primary">New Community</a></p><% } %>
+
+<% if (q && !communities.length) { %>
+  <p>No communities match "<%= q %>".</p>
+<% } %>
+
 <ul class="community-list">
   <% communities.forEach(function(c) { %>
     <li>
@@ -8,3 +20,5 @@
     </li>
   <% }) %>
 </ul>
+
+<%- include('../partials/pagination', { pageInfo: pageInfo, q: q }) %>

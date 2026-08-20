@@ -1,0 +1,17 @@
+<% if (pageInfo.totalPages > 1) { %>
+  <div class="pagination">
+    <% if (pageInfo.hasPrev) { %>
+      <a href="?page=<%= pageInfo.prevPage %><%= typeof q !== 'undefined' && q ? '&q=' + encodeURIComponent(q) : '' %>" class="btn btn-ghost">&larr; Prev</a>
+    <% } else { %>
+      <span class="btn btn-ghost btn-disabled">&larr; Prev</span>
+    <% } %>
+
+    <span class="pagination-status">Page <%= pageInfo.page %> of <%= pageInfo.totalPages %></span>
+
+    <% if (pageInfo.hasNext) { %>
+      <a href="?page=<%= pageInfo.nextPage %><%= typeof q !== 'undefined' && q ? '&q=' + encodeURIComponent(q) : '' %>" class="btn btn-ghost">Next &rarr;</a>
+    <% } else { %>
+      <span class="btn btn-ghost btn-disabled">Next &rarr;</span>
+    <% } %>
+  </div>
+<% } %>

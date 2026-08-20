@@ -1,4 +1,6 @@
 const { Community, Membership, User, Post } = require('../models');
+const { getPagination, buildPageInfo } = require('../utils/paginate');
+const { Op } = require('sequelize');
 
 async function loadCommunity(req, res, next) {
   try {
@@ -16,11 +18,25 @@ async function loadCommunity(req, res, next) {
 
 async function index(req, res, next) {
   try {
-    const communities = await Community.findAll({
+    const { page, limit, offset } = getPagination(req);
+    const q = (req.query.q || '').trim();
+
+    const where = q ? { name: { [Op.iLike]: `%${q}%` } } : {};
+
+    const { rows: communities, count } = await Community.findAndCountAll({
+      where,
       include: [{ model: User, as: 'owner' }],
-      order: [['createdAt', 'DESC']]
+      order: [['createdAt', 'DESC']],
+      limit,
+      offset
     });
-    res.render('communities/index', { title: 'Communities', communities });
+
+    res.render('communities/index', {
+      title: 'Communities',
+      communities,
+      pageInfo: buildPageInfo(page, limit, count),
+      q
+    });
   } catch (err) {
     next(err);
   }
@@ -44,15 +60,29 @@ async function create(req, res, next) {
 
 async function show(req, res, next) {
   try {
-    const posts = await Post.findAll({
-      where: { communityId: req.community.id },
+    const { page, limit, offset } = getPagination(req);
+    const q = (req.query.q || '').trim();
+
+    const where = { communityId: req.community.id };
+    if (q) {
+      where[Op.or] = [
+        { title: { [Op.iLike]: `%${q}%` } },
+        { body: { [Op.iLike]: `%${q}%` } }
+      ];
+    }
+
+    const { rows: posts, count } = await Post.findAndCountAll({
+      where,
       include: [{ model: User, as: 'author' }],
-      order: [['createdAt', 'DESC']]
+      order: [['createdAt', 'DESC']],
+      limit,
+      offset
     });
+
     const myMembership = req.session.user
       ? await Membership.findOne({ where: { userId: req.session.user.id, communityId: req.community.id } })
       : null;
-
+    
     const canManage = !!myMembership && ['owner', 'admin'].includes(myMembership.role);
 
     res.render('communities/show', {
@@ -60,7 +90,9 @@ async function show(req, res, next) {
       community: req.community,
       posts,
       myMembership,
-      canManage
+      pageInfo: buildPageInfo(page, limit, count),
+      canManage,
+      q
     });
   } catch (err) {
     next(err);

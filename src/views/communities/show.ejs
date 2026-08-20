@@ -23,6 +23,12 @@
 
 <h2>Posts</h2>
 
+<form action="/communities/<%= community.slug %>" method="GET" class="search-form">
+  <input type="text" name="q" placeholder="Search posts..." value="<%= q %>" />
+  <button type="submit" class="btn btn-ghost">Search</button>
+  <% if (q) { %><a href="/communities/<%= community.slug %>" class="btn btn-ghost">Clear</a><% } %>
+</form>
+
 <% if (myMembership) { %>
   <form class="stacked"
     hx-post="/communities/<%= community.slug %>/posts"
@@ -40,3 +46,6 @@
     <%- include('../partials/post', { post: post, community: community }) %>
   <% }) %>
 </div>
+
+<!-- <%- include('../partials/pagination', { pageInfo: pageInfo }) %> -->
+<%- include('../partials/pagination', { pageInfo: pageInfo, q: q }) %>

@@ -1,11 +1,16 @@
 const { Announcement, User } = require('../models');
+const { getPagination, buildPageInfo } = require('../utils/paginate');
 
 async function index(req, res, next) {
   try {
-    const announcements = await Announcement.findAll({
+    const { page, limit, offset } = getPagination(req);
+
+    const { rows: announcements, count } = await Announcement.findAndCountAll({
       where: { communityId: req.community.id },
       include: [{ model: User, as: 'author' }],
-      order: [['createdAt', 'DESC']]
+      order: [['createdAt', 'DESC']],
+      limit,
+      offset
     });
 
     let canManage = false;
@@ -21,7 +26,8 @@ async function index(req, res, next) {
       title: 'Announcements',
       community: req.community,
       announcements,
-      canManage
+      canManage,
+      pageInfo: buildPageInfo(page, limit, count)
     });
   } catch (err) {
     next(err);

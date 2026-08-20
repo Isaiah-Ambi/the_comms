@@ -134,3 +134,26 @@ form.stacked input, form.stacked textarea, form.stacked select {
 }
 .post-meta { color: var(--muted); font-size: 0.8rem; margin: 2px 0 8px; }
 .post-actions { margin-top: 10px; display: flex; gap: 8px; }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+.pagination-status { color: var(--muted); font-size: 0.85rem; }
+.btn-disabled { opacity: 0.4; cursor: default; pointer-events: none; }
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+.search-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: inherit;
+  flex: 1;
+  max-width: 320px;
+}
