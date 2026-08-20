@@ -5,11 +5,21 @@
   <a href="/communities/<%= community.slug %>/announcements" class="subnav-link active">Announcements</a>
 </div>
 <h2>Announcements</h2>
+
+<form action="/communities/<%= community.slug %>/announcements" method="GET" class="search-form">
+  <input type="text" name="q" placeholder="Search announcements..." value="<%= q %>" />
+  <button type="submit" class="btn btn-ghost">Search</button>
+  <% if (q) { %><a href="/communities/<%= community.slug %>/announcements" class="btn btn-ghost">Clear</a><% } %>
+</form>
+
+<% if (q && !announcements.length) { %>
+  <p>No announcements match "<%= q %>".</p>
+<% } %>
 <% if (canManage) { %>
   <p><a href="/communities/<%= community.slug %>/announcements/new" class="btn btn-primary">New Announcement</a></p>
 <% } %>
 
-<% if (!announcements.length) { %>
+<% if (!q && !announcements.length) { %>
   <p>No announcements yet.</p>
 <% } %>
 
@@ -27,4 +37,4 @@
   </div>
 <% }) %>
 
-<%- include('../partials/pagination', { pageInfo: pageInfo }) %>
+<%- include('../partials/pagination', { pageInfo: pageInfo, q: q }) %>

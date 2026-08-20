@@ -1,12 +1,22 @@
 const { Announcement, User } = require('../models');
 const { getPagination, buildPageInfo } = require('../utils/paginate');
+const { Op } = require('sequelize');
 
 async function index(req, res, next) {
   try {
     const { page, limit, offset } = getPagination(req);
+    const q = (req.query.q || '').trim();
+
+    const where = { communityId: req.community.id };
+    if (q) {
+      where[Op.or] = [
+        { title: { [Op.iLike]: `%${q}%` } },
+        { body: { [Op.iLike]: `%${q}%` } }
+      ];
+    }
 
     const { rows: announcements, count } = await Announcement.findAndCountAll({
-      where: { communityId: req.community.id },
+      where,
       include: [{ model: User, as: 'author' }],
       order: [['createdAt', 'DESC']],
       limit,
@@ -27,12 +37,14 @@ async function index(req, res, next) {
       community: req.community,
       announcements,
       canManage,
-      pageInfo: buildPageInfo(page, limit, count)
+      pageInfo: buildPageInfo(page, limit, count),
+      q
     });
   } catch (err) {
     next(err);
   }
 }
+
 
 function showNewForm(req, res) {
   res.render('announcements/new', { title: 'New Announcement', community: req.community });

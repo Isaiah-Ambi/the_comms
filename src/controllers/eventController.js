@@ -1,12 +1,22 @@
 const { Event, User, EventRsvp } = require('../models');
 const { getPagination, buildPageInfo } = require('../utils/paginate'); 
+const { Op } = require('sequelize');
 
 async function index(req, res, next) {
   try {
     const { page, limit, offset } = getPagination(req);
+    const q = (req.query.q || '').trim();
+
+    const where = { communityId: req.community.id };
+    if (q) {
+      where[Op.or] = [
+        { title: { [Op.iLike]: `%${q}%` } },
+        { description: { [Op.iLike]: `%${q}%` } }
+      ];
+    }
 
     const { rows: events, count } = await Event.findAndCountAll({
-      where: { communityId: req.community.id },
+      where,
       include: [{ model: User, as: 'organizer' }],
       order: [['startsAt', 'ASC']],
       limit,
@@ -27,7 +37,8 @@ async function index(req, res, next) {
       title: 'Events',
       community: req.community,
       eventsWithRsvp,
-      pageInfo: buildPageInfo(page, limit, count)
+      pageInfo: buildPageInfo(page, limit, count),
+      q
     });
   } catch (err) {
     next(err);

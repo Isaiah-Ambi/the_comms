@@ -5,9 +5,19 @@
   <a href="/communities/<%= community.slug %>/announcements" class="subnav-link">Announcements</a>
 </div>
 <h2>Events</h2>
+
+<form action="/communities/<%= community.slug %>/events" method="GET" class="search-form">
+  <input type="text" name="q" placeholder="Search events..." value="<%= q %>" />
+  <button type="submit" class="btn btn-ghost">Search</button>
+  <% if (q) { %><a href="/communities/<%= community.slug %>/events" class="btn btn-ghost">Clear</a><% } %>
+</form>
+
+<% if (q && !eventsWithRsvp.length) { %>
+  <p>No events match "<%= q %>".</p>
+<% } %>
 <p><a href="/communities/<%= community.slug %>/events/new" class="btn btn-primary">New Event</a></p>
 
-<% if (!eventsWithRsvp.length) { %>
+<% if (!q && !eventsWithRsvp.length) { %>
   <p>No events scheduled yet.</p>
 <% } %>
 
@@ -27,4 +37,4 @@
   </div>
 <% }) %>
 
-<%- include('../partials/pagination', { pageInfo: pageInfo }) %>
+<%- include('../partials/pagination', { pageInfo: pageInfo, q: q }) %>
